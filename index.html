@@ -341,7 +341,7 @@ footer a:hover{color:var(--ink)}
   </section>
 
 
-  <!-- ===== Experience / Volunteering / Education / Certifications =====
+  <!-- ===== Experience / Education / Certifications =====
        These four sections are rendered from the DATA object in the script
        at the bottom of this file (search for "EDIT YOUR DATA HERE").
        Update a role there once and the page updates — that is the one
@@ -358,7 +358,41 @@ footer a:hover{color:var(--ink)}
     <div class="wrap">
       <p class="eyebrow reveal">Volunteering</p>
       <h2 class="reveal">Volunteering.</h2>
-      <div class="proj-grid" id="volunteeringList"></div>
+      <!-- Volunteering details are intentionally not listed here for safeguarding.
+           They are shared with LinkedIn connections only; the blurred cards
+           below are generic skeleton placeholders with no volunteering content. -->
+      <div class="feed-shell reveal">
+        <div class="li-posts" aria-hidden="true">
+          <article class="li-card">
+            <div class="li-head"><span class="li-avatar"></span><span class="li-bar mid"></span></div>
+            <div class="li-lines"><span class="li-bar long"></span><span class="li-bar long"></span><span class="li-bar short"></span></div>
+            <div class="li-media"></div>
+            <div class="li-actions"><span></span><span></span><span></span></div>
+          </article>
+          <article class="li-card">
+            <div class="li-head"><span class="li-avatar"></span><span class="li-bar mid"></span></div>
+            <div class="li-lines"><span class="li-bar long"></span><span class="li-bar long"></span><span class="li-bar short"></span></div>
+            <div class="li-media"></div>
+            <div class="li-actions"><span></span><span></span><span></span></div>
+          </article>
+          <article class="li-card">
+            <div class="li-head"><span class="li-avatar"></span><span class="li-bar mid"></span></div>
+            <div class="li-lines"><span class="li-bar long"></span><span class="li-bar long"></span><span class="li-bar short"></span></div>
+            <div class="li-media"></div>
+            <div class="li-actions"><span></span><span></span><span></span></div>
+          </article>
+        </div>
+        <div class="li-overlay">
+          <div class="li-panel">
+            <div class="li-lock" aria-hidden="true">
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <h3>Volunteering is shared with connections.</h3>
+            <p>Connect with me on LinkedIn to view my volunteering.</p>
+            <a class="btn btn-li" href="https://www.linkedin.com/in/charlie-ivin" target="_blank" rel="noopener" aria-label="Log in or connect with Charlie Ivin on LinkedIn to view volunteering">Log in / Connect on LinkedIn</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -491,7 +525,7 @@ footer a:hover{color:var(--ink)}
 
 
   /* ============================================================
-     EDIT YOUR DATA HERE — Experience / Volunteering / Education /
+     EDIT YOUR DATA HERE — Experience / Education /
      Certifications, mirroring your LinkedIn profile.
      LinkedIn does not allow live sync of a personal profile's
      experience into a website, so this is the one place to update:
@@ -506,10 +540,6 @@ footer a:hover{color:var(--ink)}
         text: "Managing and maintaining a long running game server environment: uptime, community systems and connected tools such as Discord integrations." },
       { title: "Year 10 Work Experience — Alcom IT", dates: "Jul 2026 · Aylesbury",
         text: "Work experience with Alcom IT in Aylesbury." }
-    ],
-    volunteering: [
-      { title: "Senior Citizens High Tea Volunteer", dates: "Jun 2026",
-        text: "Helping organise and support the event, welcome guests and provide hospitality to members of the local community." }
     ],
     education: [
       { title: "The Cottesloe School", dates: "2022 — 2027",
@@ -534,7 +564,6 @@ footer a:hover{color:var(--ink)}
     }).join("");
   }
   renderList("experienceList", DATA.experience);
-  renderList("volunteeringList", DATA.volunteering);
   renderList("educationList", DATA.education);
   renderList("certificationsList", DATA.certifications);
 

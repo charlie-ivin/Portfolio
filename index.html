@@ -438,8 +438,9 @@ footer a:hover{color:var(--ink)}
       <div class="contact-card reveal">
         <h3 style="margin-bottom:8px">Send me a message</h3>
         <p style="color:var(--muted);font-size:15px;line-height:1.55;margin-bottom:26px">Apprenticeships, projects, or anything engineering — it lands straight in my inbox.</p>
-        <form id="contactForm" action="https://formsubmit.co/Charlie@charlieivin.co.uk" method="POST" novalidate>
-          <input type="hidden" name="_subject" value="Portfolio website enquiry">
+        <form id="contactForm" action="https://formsubmit.co/Charlie@charlieivin.co.uk" method="POST">
+          <input type="hidden" name="_subject" value="Portfolio contact form">
+          <input type="hidden" name="_next" value="https://portfolio.charlieivin.co.uk/?sent=1#contact">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_template" value="table">
           <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -627,35 +628,14 @@ footer a:hover{color:var(--ink)}
     });
   }
 
-  /* Contact form: AJAX to FormSubmit, graceful fallback to normal POST */
-  var form = document.getElementById("contactForm");
-  if (form){
-    form.addEventListener("submit", function(ev){
-      var status = document.getElementById("formStatus");
-      var btn = document.getElementById("sendBtn");
-      var name = document.getElementById("f-name").value.trim();
-      var email = document.getElementById("f-email").value.trim();
-      var msg = document.getElementById("f-message").value.trim();
-      function show(cls, text){ status.className = "form-status " + cls; status.textContent = text; }
-      if (!name || !msg || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
-        ev.preventDefault();
-        show("err", "Please add your name, a valid email and a message, then try again.");
-        return;
-      }
-      ev.preventDefault();
-      btn.disabled = true; btn.textContent = "Sending…";
-      var data = new FormData(form);
-      fetch("https://formsubmit.co/ajax/Charlie@charlieivin.co.uk", {
-        method: "POST", body: data, headers: {"Accept": "application/json"}
-      }).then(function(r){ return r.json(); }).then(function(){
-        show("ok", "Thank you — your message is on its way. I'll reply as soon as I can.");
-        form.reset();
-      }).catch(function(){
-        show("err", "Something went wrong sending that. Please email me directly at Charlie@charlieivin.co.uk.");
-      }).finally(function(){
-        btn.disabled = false; btn.textContent = "Send message";
-      });
-    });
+  /* Contact form: plain HTML POST to FormSubmit (activation works on first submit).
+     On return with ?sent=1, show success. */
+  if (/[?&]sent=1(&|#|$)/.test(window.location.search)){
+    var status = document.getElementById("formStatus");
+    if (status){
+      status.className = "form-status ok";
+      status.textContent = "Message sent — thank you.";
+    }
   }
 })();
 </script>

@@ -20,7 +20,8 @@
 <meta name="twitter:description" content="Electrical systems. Ride technology. Server Administrator, CW Game Server.">
 <meta name="twitter:image" content="https://portfolio.charlieivin.co.uk/image.png">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23000'/%3E%3Ctext x='50' y='68' font-size='52' font-family='-apple-system,Helvetica' font-weight='700' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="image.png">
+<link rel="apple-touch-icon" href="image.png">
 <style>
 :root{
   --bg:#faf8f3; --bg2:#f1ede2; --ink:#14201a; --muted:#5c665f;
@@ -45,7 +46,14 @@ nav{position:sticky;top:0;z-index:100;background:rgba(250,248,243,.78);backdrop-
 .nav-links{display:flex;gap:28px;font-size:13px}
 .nav-links a{color:var(--ink);opacity:.85}
 .nav-links a:hover{opacity:1;text-decoration:none}
-@media(max-width:640px){.nav-links a:nth-child(2),.nav-links a:nth-child(3){display:none}}
+.nav-toggle{display:none;background:none;border:1px solid rgba(20,32,26,.25);border-radius:980px;padding:8px 16px;font-family:var(--font);font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+@media(max-width:720px){
+  .nav-toggle{display:block}
+  .nav-links{display:none;position:absolute;top:52px;left:0;right:0;flex-direction:column;gap:0;padding:10px 22px 18px;background:rgba(250,248,243,.96);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 2px;font-size:16px;border-bottom:1px solid rgba(0,0,0,.06)}
+  .nav-links a:last-child{border-bottom:none}
+}
 
 /* ---------- Layout ---------- */
 .wrap{max-width:1024px;margin:0 auto;padding:0 22px}
@@ -53,7 +61,7 @@ section{padding:110px 0}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#8a6d2f;margin-bottom:18px}
 .eyebrow::after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin-top:16px}
 .looking .eyebrow::after{margin-left:auto;margin-right:auto}
-h1{font-family:var(--serif);font-size:clamp(46px,8.5vw,88px);line-height:1.05;letter-spacing:-.01em;font-weight:500}
+h1{font-family:var(--serif);font-size:clamp(54px,10vw,112px);line-height:1.05;letter-spacing:-.01em;font-weight:500}
 h2{font-family:var(--serif);font-size:clamp(36px,6vw,58px);line-height:1.1;letter-spacing:-.01em;font-weight:500}
 h3{font-size:24px;line-height:1.2;letter-spacing:-.015em;font-weight:600}
 .lede{font-size:clamp(19px,2.6vw,24px);line-height:1.45;color:var(--muted);letter-spacing:-.01em}
@@ -61,7 +69,12 @@ h3{font-size:24px;line-height:1.2;letter-spacing:-.015em;font-weight:600}
 @keyframes gradmove{to{background-position:300% 0}}
 
 /* ---------- Hero ---------- */
-.hero{padding:96px 0 0;text-align:center;position:relative}
+.hero{padding:120px 0 110px;text-align:center;position:relative;background:
+  radial-gradient(ellipse 70% 45% at 50% -5%,rgba(201,164,92,.20),transparent 65%),
+  radial-gradient(ellipse 55% 40% at 85% 30%,rgba(20,83,45,.10),transparent 70%),
+  radial-gradient(ellipse 55% 40% at 12% 45%,rgba(20,83,45,.08),transparent 70%),
+  linear-gradient(180deg,#fbf9f4 0%,var(--bg) 100%)}
+.hero::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(680px,80%);height:1px;background:linear-gradient(90deg,transparent,rgba(201,164,92,.65),transparent)}
 .hero .kicker{font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#8a6d2f;margin-bottom:22px}
 .hero h1{max-width:900px;margin:0 auto}
 .hero .lede{max-width:680px;margin:26px auto 0}
@@ -173,10 +186,12 @@ footer a:hover{color:var(--ink)}
 <nav aria-label="Main">
   <div class="nav-in">
     <a class="nav-name" href="#top" style="text-decoration:none">Charlie Ivin</a>
-    <div class="nav-links">
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
       <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#linkedin">LinkedIn</a>
+      <a href="#experience">Experience</a>
+      <a href="#linkedin">Posts</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
@@ -195,9 +210,6 @@ footer a:hover{color:var(--ink)}
         <a class="btn btn-ghost" href="mailto:Charlie@charlieivin.co.uk">Get in touch</a>
       </div>
     </div>
-    <div class="hero-media">
-      
-    </div>
   </header>
 
   <!-- ===== Stats (count up) ===== -->
@@ -215,8 +227,8 @@ footer a:hover{color:var(--ink)}
           <p class="label">Baked items prepared every week for Thumbs Up Friday at school.</p>
         </div>
         <div class="stat reveal d2">
-          <div class="num"><span data-count="2022" data-config="cctvSince" style="min-width:4ch">0</span></div>
-          <p class="label">Installing and managing multi-site CCTV since 2022.</p>
+          <div class="num"><span data-count="4" data-config="cctvYears" style="min-width:1ch">0</span><span class="suffix"> yrs</span></div>
+          <p class="label">Installing and managing multi-site CCTV since May 2022.</p>
         </div>
         <div class="stat reveal d3">
           <div class="num"><span data-count="2.5" data-decimals="1" data-config="networkGb" style="min-width:3ch">0</span><span class="suffix"> Gb</span></div>
@@ -355,22 +367,6 @@ footer a:hover{color:var(--ink)}
     </div>
   </section>
 
-  <!-- ===== Photography =====
-       Add real theme park / engineering photos here: save them next to
-       index.html (e.g. photo1.jpg) and replace a placeholder div with
-       <img src="photo1.jpg" alt="..." style="border-radius:24px"> -->
-  <section id="photography">
-    <div class="wrap">
-      <p class="eyebrow reveal">Media</p>
-      <h2 class="reveal">Photography.</h2>
-      <p class="lede reveal" style="margin-top:20px;max-width:760px">Theme park, engineering and technical photography.</p>
-      <div class="skill-grid" style="grid-template-columns:repeat(3,1fr)">
-        <div class="skill reveal" style="aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:.18em">PHOTO</div>
-        <div class="skill reveal d1" style="aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:.18em">PHOTO</div>
-        <div class="skill reveal d2" style="aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:.18em">PHOTO</div>
-      </div>
-    </div>
-  </section>
 
   <!-- ===== LinkedIn recent posts =====
        HOW THIS WORKS (see README.md for full steps):
@@ -397,8 +393,10 @@ footer a:hover{color:var(--ink)}
              ============================================================ -->
         <div class="li-fallback">
           <span class="li-badge"><span class="in">in</span> Charlie Ivin</span>
-          <p>Follow my latest project updates on LinkedIn — server operations, home network and CCTV work, and the road to an engineering apprenticeship.</p>
-          <a class="btn btn-li" href="https://www.linkedin.com/in/charlie-ivin" target="_blank" rel="noopener">View my LinkedIn profile</a>
+          <p style="font-family:var(--serif);font-size:26px;line-height:1.3;color:#f5efe0;max-width:560px">Aspiring theme park engineer — electrical systems &amp; ride technology.</p>
+          <p>Project updates, builds and engineering, posted on LinkedIn as they happen: server operations, home network and CCTV work, lighting control, and the road to an engineering apprenticeship.</p>
+          <div class="tags"><span class="tag" style="background:rgba(255,255,255,.08);color:#f5efe0">Electrical Systems</span><span class="tag" style="background:rgba(255,255,255,.08);color:#f5efe0">UniFi Network</span><span class="tag" style="background:rgba(255,255,255,.08);color:#f5efe0">Hikvision CCTV</span><span class="tag" style="background:rgba(255,255,255,.08);color:#f5efe0">Lighting Control</span></div>
+          <a class="btn btn-li" href="https://www.linkedin.com/in/charlie-ivin" target="_blank" rel="noopener">Follow on LinkedIn</a>
         </div>
         <!-- ================= END PASTE ================= -->
 
@@ -466,7 +464,7 @@ footer a:hover{color:var(--ink)}
   var CONFIG = {
     yearsServer: 9,
     bakedWeekly: 200,
-    cctvSince: 2022,
+    cctvYears: 4,
     networkGb: 2.5,
     thumbsUpFridays: 4725
   };
@@ -545,7 +543,7 @@ footer a:hover{color:var(--ink)}
   function countUp(el){
     var target = parseFloat(el.getAttribute("data-count"));
     var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
-    function fmt(v){ if (el.getAttribute("data-config")==="cctvSince") return String(Math.round(v)); return v.toLocaleString("en-GB",{minimumFractionDigits:decimals,maximumFractionDigits:decimals}); }
+    function fmt(v){ return v.toLocaleString("en-GB",{minimumFractionDigits:decimals,maximumFractionDigits:decimals}); }
     if (reduced){ el.textContent = fmt(target); return; }
     var duration = 1800, start = null;
     function ease(t){ return 1 - Math.pow(1 - t, 4); } /* easeOutQuart */
@@ -599,6 +597,24 @@ footer a:hover{color:var(--ink)}
     });
     if (v.parentElement) v.parentElement.appendChild(btn);
   });
+
+  /* Mobile nav menu */
+  var navToggle = document.getElementById("navToggle");
+  var navLinks = document.getElementById("navLinks");
+  if (navToggle && navLinks){
+    navToggle.addEventListener("click", function(){
+      var open = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      navToggle.textContent = open ? "Close" : "Menu";
+    });
+    navLinks.querySelectorAll("a").forEach(function(a){
+      a.addEventListener("click", function(){
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.textContent = "Menu";
+      });
+    });
+  }
 
   /* Contact form: AJAX to FormSubmit, graceful fallback to normal POST */
   var form = document.getElementById("contactForm");
